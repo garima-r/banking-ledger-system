@@ -4,6 +4,8 @@ import com.garima.banking.service.AccountService;
 import com.garima.banking.dto.CreateAccountRequest;
 import com.garima.banking.dto.AccountResponse;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,7 +24,7 @@ public class AccountController {
     }
 
     @PostMapping
-    public AccountResponse createAccount(@RequestBody CreateAccountRequest request) {
+    public AccountResponse createAccount(@Valid @RequestBody CreateAccountRequest request) {
         return accountService.createAccount(
             request.getHolderName(),
             request.getInitialBalance(),
