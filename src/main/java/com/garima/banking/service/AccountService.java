@@ -24,21 +24,6 @@ public class AccountService {
     }
 
     public AccountResponse createAccount(String holderName, BigDecimal initialBalance, AccountType accountType){
-        //Validation
-        //To avoid -ve balance
-        if(initialBalance.compareTo(BigDecimal.ZERO) < 0){
-            throw new IllegalArgumentException("Initial Balance cannot be negative");
-        }
-
-        //To avoid values like " ", "    ", null
-        if(holderName == null || holderName.isBlank()){
-            throw new IllegalArgumentException("Holder name cannot be blank");
-        }
-
-        if(accountType == null){
-            throw new IllegalArgumentException("Account type cannot be null");
-        }
-
         Account account = new Account();
 
         account.setHolderName(holderName);
