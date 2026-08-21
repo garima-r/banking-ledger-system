@@ -3,9 +3,18 @@ package com.garima.banking.dto;
 import java.math.BigDecimal;
 import com.garima.banking.entity.AccountType;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;;
+
 public class CreateAccountRequest {
+    @NotBlank
     private String holderName;
+
+    @DecimalMin(value = "0.0" , inclusive = true)
     private BigDecimal initialBalance;
+
+    @NotNull
     private AccountType accountType;
 
     public String getHolderName(){
