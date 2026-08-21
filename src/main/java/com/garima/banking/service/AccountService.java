@@ -1,0 +1,79 @@
+package com.garima.banking.service;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+import org.springframework.stereotype.Service;
+
+import com.garima.banking.entity.Account;
+import com.garima.banking.entity.AccountStatus;
+import com.garima.banking.entity.AccountType;
+import com.garima.banking.repository.AccountRepository;
+import com.garima.banking.dto.AccountResponse;
+
+@Service
+//This class contains service/business logic.
+public class AccountService {
+    //creates a reference to the repository.
+    private final AccountRepository accountRepository;
+
+    //constructor dependency injection
+    //Spring will inject the repository object when it creates AccountService.
+    public AccountService(AccountRepository accountRepository){
+        this.accountRepository = accountRepository;
+    }
+
+    public AccountResponse createAccount(String holderName, BigDecimal initialBalance, AccountType accountType){
+        //Validation
+        //To avoid -ve balance
+        if(initialBalance.compareTo(BigDecimal.ZERO) < 0){
+            throw new IllegalArgumentException("Initial Balance cannot be negative");
+        }
+
+        //To avoid values like " ", "    ", null
+        if(holderName == null || holderName.isBlank()){
+            throw new IllegalArgumentException("Holder name cannot be blank");
+        }
+
+        if(accountType == null){
+            throw new IllegalArgumentException("Account type cannot be null");
+        }
+
+        Account account = new Account();
+
+        account.setHolderName(holderName);
+        account.setBalance(initialBalance);
+        account.setAccountType(accountType);
+
+        //Business decisions
+        account.setStatus(AccountStatus.ACTIVE);
+        account.setCreatedAt(LocalDateTime.now()); //TODO : Later, analyse if it's the right choice when multiple time zones are involved?
+        account.setAccountNumber(generateAccountNumber()); 
+
+        //Save to database
+        Account savedAccount = accountRepository.save(account);
+        return mapToResponse(savedAccount);
+
+    }
+
+    //Using format : "ACC" + current timestamp
+    //TODO : Later Change the account number generation mechanism
+    private String generateAccountNumber(){
+        return "ACC" + System.currentTimeMillis();
+    }
+
+    //TODO : Later use libraries such as MapStruct that can automate this kind of mapping.
+    private AccountResponse mapToResponse(Account account){
+        AccountResponse response = new AccountResponse();
+
+        response.setAccountNumber(account.getAccountNumber());
+        response.setHolderName(account.getHolderName());
+        response.setBalance(account.getBalance());
+        response.setAccountType(account.getAccountType());
+        response.setStatus(account.getStatus());
+        response.setCreatedAt(account.getCreatedAt());
+
+        return response;
+    }
+
+}
