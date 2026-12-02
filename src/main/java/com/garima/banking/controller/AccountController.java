@@ -11,8 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
-
 @RestController
 @RequestMapping("/api/v1/accounts")
 //This class will handle HTTP/REST requests.
@@ -30,7 +28,5 @@ public class AccountController {
             request.getInitialBalance(),
             request.getAccountType()
         );
-    }
-
-    
+    }  
 }
