@@ -2,6 +2,7 @@ package com.garima.banking.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,22 @@ public class AccountService {
     //Spring will inject the repository object when it creates AccountService.
     public AccountService(AccountRepository accountRepository){
         this.accountRepository = accountRepository;
+    }
+
+    public AccountResponse getAccount(String accountNumber){
+        Account account = accountRepository
+                    .findByAccountNumber(accountNumber)
+                    .orElseThrow(() -> new RuntimeException("Account not found"));
+
+                    //TODO : Use of RuntimeException is temporary. Later replace with a custom exception.
+
+        return mapToResponse(account);
+    }
+
+    public List<AccountResponse> getAllAccounts(){
+        List<Account> accounts = accountRepository.findAll();
+
+        return accounts.stream().map(this::mapToResponse).toList();
     }
 
     public AccountResponse createAccount(String holderName, BigDecimal initialBalance, AccountType accountType){

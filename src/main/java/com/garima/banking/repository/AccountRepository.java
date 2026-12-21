@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface AccountRepository extends JpaRepository<Account, Long> {
     //This is a derived query method.
-    Optional<Account> findByAccountNumber(String AccountNumber);
+    Optional<Account> findByAccountNumber(String accountNumber);
 }
