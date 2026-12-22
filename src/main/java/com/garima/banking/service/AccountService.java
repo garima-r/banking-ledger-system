@@ -11,6 +11,7 @@ import com.garima.banking.entity.AccountStatus;
 import com.garima.banking.entity.AccountType;
 import com.garima.banking.repository.AccountRepository;
 import com.garima.banking.dto.AccountResponse;
+import com.garima.banking.exception.AccountNotFoundException;
 
 @Service
 //This class contains service/business logic.
@@ -27,9 +28,7 @@ public class AccountService {
     public AccountResponse getAccount(String accountNumber){
         Account account = accountRepository
                     .findByAccountNumber(accountNumber)
-                    .orElseThrow(() -> new RuntimeException("Account not found"));
-
-                    //TODO : Use of RuntimeException is temporary. Later replace with a custom exception.
+                    .orElseThrow(() -> new AccountNotFoundException("Account not found"));
 
         return mapToResponse(account);
     }
