@@ -15,8 +15,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
-
-
 @RestController
 @RequestMapping("/api/v1/accounts")
 //This class will handle HTTP/REST requests.
@@ -37,7 +35,6 @@ public class AccountController {
         return accountService.getAllAccounts();
     }
     
-
     @PostMapping
     public AccountResponse createAccount(@Valid @RequestBody CreateAccountRequest request) {
         return accountService.createAccount(

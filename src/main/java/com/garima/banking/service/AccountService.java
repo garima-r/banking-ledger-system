@@ -25,6 +25,12 @@ public class AccountService {
         this.accountRepository = accountRepository;
     }
 
+    public Account getAccountEntity(String accountNumber){
+        return accountRepository
+            .findByAccountNumber(accountNumber)
+            .orElseThrow(() -> new AccountNotFoundException("Account not found" + accountNumber));
+    }
+
     public AccountResponse getAccount(String accountNumber){
         Account account = accountRepository
                     .findByAccountNumber(accountNumber)
@@ -55,6 +61,10 @@ public class AccountService {
         Account savedAccount = accountRepository.save(account);
         return mapToResponse(savedAccount);
 
+    }
+
+    public Account saveAccount(Account account){
+        return accountRepository.save(account);
     }
 
     //Using format : "ACC" + current timestamp

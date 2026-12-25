@@ -38,4 +38,15 @@ public class GlobalExceptionHandler {
                     errors
             ));
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+            exception.getMessage(),
+            400,
+            List.of()
+        );
+
+        return ResponseEntity.badRequest().body(errorResponse);
+    }
 }

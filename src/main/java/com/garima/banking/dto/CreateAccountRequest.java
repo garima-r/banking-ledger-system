@@ -17,28 +17,31 @@ public class CreateAccountRequest {
     @NotNull
     private AccountType accountType;
 
+    public CreateAccountRequest() {}
+
+    //Getters
     public String getHolderName(){
         return holderName;
     }
 
-    public void setHolderName(String holderName){
-        this.holderName = holderName;
-    }
-
-    public BigDecimal getInitialBalance(){
+     public BigDecimal getInitialBalance(){
         return initialBalance;
-    }
-
-    public void setInitialBalance(BigDecimal initialBalance){
-        this.initialBalance = initialBalance;
     }
 
     public AccountType getAccountType(){
         return accountType;
     }
 
+    //Setters
+    public void setHolderName(String holderName){
+        this.holderName = holderName;
+    }
+
+    public void setInitialBalance(BigDecimal initialBalance){
+        this.initialBalance = initialBalance;
+    }
+
     public void setAccountType(AccountType accountType){
         this.accountType = accountType;
     }
-
 }
